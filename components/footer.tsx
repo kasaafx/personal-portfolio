@@ -4,7 +4,6 @@ const LINKS = [
   { href: "#home", label: "Home" },
   { href: "#work", label: "Work" },
   { href: "#about", label: "About" },
-  { href: "#sound", label: "Sound" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -37,7 +36,7 @@ export function Footer() {
           <h2 id="footer-navigation" className="text-quiet">
             Navigation
           </h2>
-          <ul className="mt-4 grid grid-flow-col grid-cols-2 grid-rows-3 gap-x-gutter gap-y-1 lg:w-2/3">
+          <ul className="mt-4 grid grid-flow-col grid-cols-2 grid-rows-2 gap-x-gutter gap-y-1 lg:w-2/3">
             {LINKS.map((link) => (
               <li key={link.href}>
                 <a href={link.href} className={LINK}>

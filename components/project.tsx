@@ -1,16 +1,5 @@
 import Image from "next/image";
-
-export type ProjectDetails = {
-  id: string;
-  title: string;
-  year: string;
-  location: string;
-  client: string;
-  disciplines: string[];
-  image: string;
-  /** Describe the picture once it shows real work; leave empty for stand-ins. */
-  imageAlt: string;
-};
+import type { ProjectDetails } from "@/lib/projects";
 
 /**
  * One full-screen project. The content is fixed to the screen and the article
