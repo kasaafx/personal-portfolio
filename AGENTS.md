@@ -36,3 +36,12 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Project rules
+
+1. This project is completely independent from Trade.mn and all other projects.
+2. Never access or modify files outside this project directory.
+3. Do not reuse components or configurations from other projects.
+4. Do not install additional dependencies without asking for approval.
+5. Do not modify existing files without first explaining the proposed changes and getting the user's approval.
+6. Work incrementally and explain important technical decisions.

@@ -1,26 +1,106 @@
 @import "tailwindcss";
 
+/*
+ * Spacing uses these steps of Tailwind's own scale only:
+ * 2 (8px), 4 (16px), 6 (24px), 10 (40px), 16 (64px), 26 (104px), 42 (168px).
+ * Corners are square, except the navigation bar; no shadows.
+ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  --ground: #151616;
+  --ink: #e8e9e6;
+  --quiet: #9b9d99;
+  --line: #343636;
+  --bar: #2a2c2c;
+
+  /* Set per project, from the work itself. */
+  --work: var(--ink);
+
+  /* Page margin and column gap. */
+  --edge: 1rem;
+  --gutter: 1rem;
+
+  --duration-feedback: 160ms;
+  --duration-image: 600ms;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@media (min-width: 64rem) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --edge: 1.5rem;
+    --gutter: 1.5rem;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --color-ground: var(--ground);
+  --color-ink: var(--ink);
+  --color-quiet: var(--quiet);
+  --color-line: var(--line);
+  --color-work: var(--work);
+  --color-bar: var(--bar);
+
+  --spacing-edge: var(--edge);
+  --spacing-gutter: var(--gutter);
+
+  --font-sans: var(--font-zalando), ui-sans-serif, system-ui, sans-serif;
+
+  /* Fluid sizes run from a 390px to a 1440px viewport. */
+  --text-name: clamp(3.5rem, 14.5vw, 13rem);
+  --text-name--line-height: 0.86;
+  --text-name--letter-spacing: -0.055em;
+  --text-name--font-weight: 600;
+
+  --text-title: clamp(2.5rem, 0.83rem + 6.86vw, 7rem);
+  --text-title--line-height: 0.9;
+  --text-title--letter-spacing: -0.05em;
+  --text-title--font-weight: 600;
+
+  --text-lead: clamp(1.625rem, 0.93rem + 2.86vw, 3.5rem);
+  --text-lead--line-height: 1.1;
+  --text-lead--letter-spacing: -0.035em;
+  --text-lead--font-weight: 500;
+
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.5;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.4;
+  --text-small--font-weight: 500;
+
+  --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+}
+
+@layer components {
+  /* Light section: flips the same colour roles, so its contents need no changes. */
+  .section-light {
+    color-scheme: light;
+    --ground: #f1f2f0;
+    --ink: #151616;
+    --quiet: #5c5e5b;
+    --line: #d3d5d1;
+    background: var(--ground);
+    color: var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
